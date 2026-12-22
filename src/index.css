@@ -1,8 +1,66 @@
-@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@500&display=swap");
+:root {
+  --bg-primary: #f4f5f7;
+  --bg-secondary: #fff;
+  --bg-elevated: #fff;
+  --bg-card-hover: #fff;
+  --border-subtle: #dfe3ea;
+  --border-glow: #aab7e8;
+
+  --text-primary: #101b2d;
+  --text-secondary: #2f3b50;
+  --text-muted: #576176;
+
+  --accent-purple: #2347d9;
+  --accent-orchid: #2347d9;
+  --accent-cyan: #2347d9;
+  --accent-emerald: #0f8a63;
+
+  --gradient-brand: linear-gradient(#2347d9,#2347d9);
+  --gradient-surface: linear-gradient(#fff,#fff);
+
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Instrument Sans", sans-serif;
+  --font-mono: "Instrument Sans", sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+}
+
+
 body {
   margin: 0;
-  font-family: "Raleway", serif !important;
+  font-family: var(--font-sans) !important;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  background-image: none;
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-image: linear-gradient(to left, rgb(27 20 41), rgb(20 15 35));
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: rgba(35, 71, 217, 0.35);
+  color: #ffffff;
 }
