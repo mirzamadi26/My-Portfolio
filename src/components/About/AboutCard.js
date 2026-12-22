@@ -1,32 +1,43 @@
 import React from "react";
-import Card from "react-bootstrap/Card";
-// import { ImPointRight } from "react-icons/im";
+import { FiMapPin, FiBriefcase, FiAward } from "react-icons/fi";
 
 function AboutCard() {
   return (
-    <Card className="quote-card-view">
-      <Card.Body>
-        <blockquote className="blockquote mb-0">
-          <p style={{ textAlign: "justify" }}>
-            Hi Everyone, I am <span className="purple">Muhammad Hammad </span>
-            from <span className="purple"> Punjab, Pakistan.</span>
-            <br />
-            I am currently employed as a Flutter developer at ITCoderz.
-            <br />
-            Experienced Flutter Developer skilled in designing and developing production-level mobile applications
-            <br />
-            <br />
-           
-          I have experience developing mobile applications for both Android and iOS platforms using various technologies as backend. I am eager to continue learning and staying up-to-date with the latest industry trends and advancements, so I can create innovative solutions for complex problems. 
-          </p>
+    <div className="glass-panel about-editorial-card">
+      <div className="about-meta-pills">
+        <span className="meta-pill">
+          <FiMapPin /> Punjab, Pakistan
+        </span>
+        <span className="meta-pill">
+          <FiBriefcase /> Flutter Developer
+        </span>
+        <span className="meta-pill">
+          <FiAward /> BS Software Engineering
+        </span>
+      </div>
 
-          <p style={{ color: "rgb(155 126 172)" }}>
-            "Strive to build things that make a difference!"{" "}
-          </p>
-          {/* <footer className="blockquote-footer">Hammad</footer> */}
-        </blockquote>
-      </Card.Body>
-    </Card>
+      <p className="about-story-text">
+        Hi everyone, I am <span className="text-highlight">Muhammad Hammad</span>{" "}
+        from <span className="text-highlight">Punjab, Pakistan</span>. I am a
+        passionate Flutter Developer with 4+ years of hands-on experience
+        designing, developing, and shipping high-quality, production-ready
+        mobile applications.
+      </p>
+
+      <p className="about-story-text">
+        I build cross-platform mobile experiences for both{" "}
+        <span className="text-highlight">Android and iOS</span> using Flutter,
+        Dart, Firebase, Supabase, REST APIs, payment gateway integrations, and
+        real-time technologies. I enjoy transforming complex ideas into
+        scalable, user-friendly, and reliable digital products while continuously
+        exploring modern technologies and development practices.
+      </p>
+
+      <blockquote className="about-quote-box">
+        “Strive to build things that make a difference!”
+        <footer>— Muhammad Hammad</footer>
+      </blockquote>
+    </div>
   );
 }
 

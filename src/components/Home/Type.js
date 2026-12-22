@@ -3,19 +3,23 @@ import Typewriter from "typewriter-effect";
 
 function Type() {
   return (
-    <Typewriter
-      options={{
-        strings: [
-          "Flutter Developer",
-          "Freelancer",
-          "Mobile App Developer",
-          "Web App Developer",
-        ],
-        autoStart: true,
-        loop: true,
-        deleteSpeed: 50,
-      }}
-    />
+    <div className="hero-typewriter-wrap">
+      <span className="typewriter-prefix">$ role:</span>
+      <Typewriter
+        options={{
+          strings: [
+            "Senior Flutter Developer",
+            "Cross-Platform Mobile Architect",
+            "iOS & Android App Builder",
+            "Freelance Product Engineer",
+          ],
+          autoStart: true,
+          loop: true,
+          deleteSpeed: 40,
+          delay: 60,
+        }}
+      />
+    </div>
   );
 }
 

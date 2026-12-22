@@ -1,105 +1,179 @@
-import React from "react";
+import React, { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import myImg from "../../Assets/avatar.svg";
 import Tilt from "react-parallax-tilt";
 import {
   AiFillGithub,
-  // AiOutlineTwitter,
-  // AiFillInstagram,
   AiFillMail,
+  AiOutlineCopy,
+  AiOutlineCheck,
 } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
+import { FiSmartphone, FiMapPin, FiCreditCard } from "react-icons/fi";
+import Reveal from "../Reveal";
 
 function Home2() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText("mirzahammad149@gmail.com");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    }
+  };
+
+  const pillars = [
+    {
+      icon: FiSmartphone,
+      title: "Cross-Platform Craft",
+      desc: "Pixel-accurate widgets, responsive layouts, and 60fps animations for both iOS & Android.",
+    },
+    {
+      icon: FiMapPin,
+      title: "Real-Time & Maps",
+      desc: "Live geolocation tracking, dispatch workflows, Firebase sync, and push notifications.",
+    },
+    {
+      icon: FiCreditCard,
+      title: "Payments & Launches",
+      desc: "Stripe integration, REST APIs, AdMob, and full App Store & Google Play deployment.",
+    },
+  ];
+
   return (
     <Container fluid className="home-about-section" id="about">
       <Container>
-        <Row>
-          <Col md={8} className="home-about-description">
-            <h1 style={{ fontSize: "2.6em" }}>
-              LET ME <span className="purple"> INTRODUCE </span> MYSELF
-            </h1>
-            <p className="home-about-body">
-            I am a passionate  <b className="purple">
-                  Flutter Developer
-                </b> with a deep love for creating intuitive and engaging mobile applications. My journey in programming has led me to specialize in mobile app development, where I enjoy turning innovative ideas into seamless user experiences.
-              <br />
-              <br></br>
-              I focus on building cross-platform mobile applications using <b className="purple">
-                  Flutter
-                </b> , crafting beautiful, high-performance apps that meet user needs and deliver exceptional functionality. My interests extend to explore <b className="purple">
-                cutting-edge technologies 
-                </b>  in mobile development and integrating them to create <b className="purple">
-                impactful solutions.
-                </b> 
-              
-              <br />
-              <br></br>
+        <Row className="align-items-center gy-5">
+          <Col lg={8}>
+            <Reveal>
+              <div className="glass-panel intro-glass-card">
+                <span className="section-eyebrow">INTRODUCTION</span>
+                <h2 className="section-title mb-4">
+                  Let Me <span className="gradient-text">Introduce</span> Myself
+                </h2>
 
-              Constantly learning and innovating, I strive to push boundaries and deliver meaningful mobile experiences that make a difference.
-            </p>
+                <p className="intro-lead">
+                  I am a passionate{" "}
+                  <span className="text-highlight">Flutter Developer</span> with
+                  a deep love for creating intuitive, engaging mobile
+                  applications. My journey in software engineering has led me to
+                  specialize in turning complex product ideas into seamless
+                  mobile experiences.
+                </p>
+
+                <p className="intro-sub">
+                  I focus on building cross-platform applications using{" "}
+                  <span className="text-highlight">Flutter &amp; Dart</span>,
+                  pairing expressive UI with reliable backends like Firebase and
+                  custom REST APIs to deliver high-performance apps across
+                  mobility, e-commerce, sports, fintech, and AI.
+                </p>
+
+                <div className="pillars-grid">
+                  {pillars.map((pillar) => {
+                    const Icon = pillar.icon;
+                    return (
+                      <div className="pillar-card" key={pillar.title}>
+                        <div className="pillar-icon-wrap">
+                          <Icon />
+                        </div>
+                        <h3>{pillar.title}</h3>
+                        <p>{pillar.desc}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </Reveal>
           </Col>
-          <Col md={4} className="myAvtar">
-            <Tilt>
-              <img src={myImg} className="img-fluid" alt="avatar" />
-            </Tilt>
-          </Col>
-        </Row>
-        <Row>
-          <Col md={12} className="home-about-social">
-            <h1>FIND ME ON</h1>
-            <p>
-              Feel free to <span className="purple">connect </span>with me
-            </p>
-            <ul className="home-about-social-links">
-              <li className="social-icons">
-                <a
-                  href="https://github.com/mirzamadi26"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour  home-social-icons"
+
+          <Col lg={4} className="myAvtar-col">
+            <Reveal delay={140} direction="scale">
+              <div className="avatar-spotlight-wrap">
+                <Tilt
+                  tiltMaxAngleX={12}
+                  tiltMaxAngleY={12}
+                  glareEnable={true}
+                  glareMaxOpacity={0.2}
+                  glareColor="#ffffff"
+                  glareBorderRadius="999px"
+                  scale={1.03}
                 >
-                  <AiFillGithub />
-                </a>
-              </li>
-              
-              <li className="social-icons">
-                <a
-                  href="https://www.linkedin.com/in/muhammad-hammad-1700b8220/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour  home-social-icons"
-                >
-                  <FaLinkedinIn />
-                </a>
-              </li>
-              {/* <li className="social-icons">
-                <a
-                  href="https://www.instagram.com/mirza_madi_/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour home-social-icons"
-                >
-                  <AiFillInstagram />
-                  
-                </a>
-              </li> */}
-              <li className="social-icons">
-                <a
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=mirzahammad149@gmail.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour home-social-icons"
-                >
-                  <AiFillMail />
-                  
-                </a>
-              </li>
-            </ul>
+                  <div className="avatar-ring">
+                    <img src={myImg} className="img-fluid avatar-img" alt="Muhammad Hammad avatar" />
+                  </div>
+                </Tilt>
+              </div>
+            </Reveal>
           </Col>
         </Row>
+
+        <Reveal delay={160}>
+          <div className="connect-banner">
+            <span className="section-eyebrow">GET IN TOUCH</span>
+            <h2 className="connect-title">
+              Let’s build something{" "}
+              <span className="gradient-text">extraordinary</span>
+            </h2>
+            <p className="connect-subtitle">
+              Have a mobile app idea or looking for a dedicated Flutter engineer?
+              Feel free to connect with me.
+            </p>
+
+            <div className="connect-actions">
+              <ul className="home-about-social-links">
+                <li className="social-icons">
+                  <a
+                    href="https://github.com/mirzamadi26"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="GitHub"
+                    className="home-social-icons"
+                  >
+                    <AiFillGithub />
+                  </a>
+                </li>
+                <li className="social-icons">
+                  <a
+                    href="https://www.linkedin.com/in/muhammad-hammad-1700b8220/"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="LinkedIn"
+                    className="home-social-icons"
+                  >
+                    <FaLinkedinIn />
+                  </a>
+                </li>
+                <li className="social-icons">
+                  <a
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=mirzahammad149@gmail.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Email"
+                    className="home-social-icons"
+                  >
+                    <AiFillMail />
+                  </a>
+                </li>
+              </ul>
+
+              <button
+                type="button"
+                className="copy-email-btn"
+                onClick={handleCopyEmail}
+              >
+                {copied ? <AiOutlineCheck className="text-emerald" /> : <AiOutlineCopy />}
+                <span>
+                  {copied ? "Copied mirzahammad149@gmail.com!" : "mirzahammad149@gmail.com"}
+                </span>
+              </button>
+            </div>
+          </div>
+        </Reveal>
       </Container>
     </Container>
   );
 }
+
 export default Home2;
